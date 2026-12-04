@@ -1,49 +1,72 @@
-import java.util.*;
+import java.util.Scanner;
 
 public class TempConvProgram {
-static Scanner s=new Scanner(System.in);
-  public static void main(String[] args){
-    int x=0;
-      while(x!=4){
-    System.out.println("1 c to f");
-        System.out.println("2 f to c");
-    System.out.println("3 c to k");
-      System.out.println("4 exit");
-        System.out.println("choose");
-    x=s.nextInt();
-    if(x==1){
-      System.out.println("enter t");
-       double t=s.nextDouble();
-      if(t<0){System.out.println("wrong");}
-      double r=CtoF(t);
-        System.out.println("result is "+r);
+
+    private static final String MENU =
+            "\nTemperature Converter\n"
+                    + "1. Celsius to Fahrenheit\n"
+                    + "2. Fahrenheit to Celsius\n"
+                    + "3. Celsius to Kelvin\n"
+                    + "4. Exit\n"
+                    + "Enter your choice (1-4): ";
+    private static final String TEMPERATURE_PROMPT = "Enter the temperature: ";
+    private static final String INVALID_CHOICE_MESSAGE =
+            "Invalid choice. Please enter a number between 1 and 4.";
+    private static final String NOT_A_NUMBER_MESSAGE =
+            "That is not a number. Please try again.";
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            int userChoice = readMenuChoice(scanner);
+            switch (userChoice) {
+                case 1 -> {
+                    double celsius = readTemperature(scanner);
+                    double fahrenheit = TemperatureConverter.convertCelsiusToFahrenheit(celsius);
+                    System.out.printf("%.2f °C = %.2f °F%n", celsius, fahrenheit);
+                }
+                case 2 -> {
+                    double fahrenheit = readTemperature(scanner);
+                    double celsius = TemperatureConverter.convertFahrenheitToCelsius(fahrenheit);
+                    System.out.printf("%.2f °F = %.2f °C%n", fahrenheit, celsius);
+                }
+                case 3 -> {
+                    double celsius = readTemperature(scanner);
+                    double kelvin = TemperatureConverter.convertCelsiusToKelvin(celsius);
+                    System.out.printf("%.2f °C = %.2f K%n", celsius, kelvin);
+                }
+                case 4 -> running = false;
+                default -> System.out.println(INVALID_CHOICE_MESSAGE);
+            }
+        }
+
+        System.out.println("Goodbye!");
+        scanner.close();
     }
-    else if(x==2){
-        System.out.println("enter t");
-      double t=s.nextDouble();
-      double r=FtoC(t);
-      System.out.println("result is "+r);
+
+    // Re-prompts until the user types a whole number, so a typo cannot crash the program.
+    private static int readMenuChoice(Scanner scanner) {
+        while (true) {
+            System.out.print(MENU);
+            if (scanner.hasNextInt()) {
+                return scanner.nextInt();
+            }
+            scanner.next();
+            System.out.println(NOT_A_NUMBER_MESSAGE);
+        }
     }
-      else if(x==3){
-      System.out.println("enter t");
-        double t=s.nextDouble();
-        if(t<0){System.out.println("wrong");}
-      double r=CtoK(t);
-       System.out.println("result is "+r);
-      }
-    else if(x==4){
-      System.out.println("bye");
+
+    // Re-prompts until the user types a number; negative temperatures are valid input.
+    private static double readTemperature(Scanner scanner) {
+        while (true) {
+            System.out.print(TEMPERATURE_PROMPT);
+            if (scanner.hasNextDouble()) {
+                return scanner.nextDouble();
+            }
+            scanner.next();
+            System.out.println(NOT_A_NUMBER_MESSAGE);
+        }
     }
-    else{
-        System.out.println("???");
-    }
-      }
-  }
-  public static double CtoF(double a){
-      return a*9/5+32;
-  }
-   public static double FtoC(double a){ return (a-32)*5/9; }
-  public static double CtoK(double a){
-    double b = a+273.15;
-      return b;}
 }
